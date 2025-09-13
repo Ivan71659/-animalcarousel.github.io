@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap" rel="stylesheet">
+  <title>Animal Stats</title>
+  
+  <style>
+    body {
+      background-color: #e3ccca;
+      font-weight: 400;
+      font-style: normal;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .carousel {
+      margin-top: 100px;
+      position: relative;
+      width: 200px;
+      height: 200px;
+      overflow:hidden; 
+      border: solid black 5px;
+    }
+    .carousel-words p {
+      transition: transform 0.5s ease;
+      display: none;
+    }
+    .carousel-images img {
+      margin-top: 20px;
+      margin-left: auto;
+      margin-right: auto;
+      display: none;
+    }
+    .before, .after {
+      position:absolute;
+      top: 50%;
+      transform: translateY(-50%);
+  
+      background-color: lightgray;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      font-size: 20px;
+    }
+    .before{
+      left: 0;
+    }
+    .after {
+      right: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <div class = "carousel">
+    <div class = "carousel-images">
+      <img src = "https://upload.wikimedia.org/wikipedia/commons/a/a7/Mule_buck_elk_creek_m_myatt_%285489214303%29.jpg" width = "100px" height = "100px">
+      
+      <img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx3IeLhRbFJ02gbV-nqze1HghKuJuX6P8y_Q&s" width = "100px" height = "100px">
+      
+      <img src = "https://yale-threesixty.transforms.svdcdn.com/production/African_Elephant_Uganda_15240954071.jpg?w=1200&q=60&auto=format&fit=max&dm=1740245735&s=1363543bc462a7ec9af92666cde30dfa" width = "100px" height = "100px">
+    </div>
+
+    <div class = "carousel-words">
+      <p>Name: Deer <br> Diet: herbivores <br> Population: 60 million </p>
+      <p>Name: Cow <br> Diet: herbivores <br> Population: 1.6 billion </p>
+      <p>Name: Elephant <br> Diet: herbivores <br> Population: 455 thousand </p>
+    </div>
+
+    <button class = "before" onclick = "moveCarousel (-1)">&#10094;</button>
+    <button class = "after" onclick = "moveCarousel (1)">&#10095;</button>
+  </div>
+
+  <script>
+    var index = 0;
+    var words = document.querySelectorAll (".carousel-words p");
+    var images = document.querySelectorAll (".carousel-images img");
+
+    moveCarousel (0);
+
+    function moveCarousel (amount) {
+      index += amount;
+    
+      if (index == -1) {
+        index = words.length - 1;
+      } else if (index == words.length) {
+        index = 0;
+      }
+    
+      for (var i = 0; i < words.length; i++) {
+        if (index == i) {
+          words [i].style.display = "block"; 
+        } else {
+          words [i].style.display = "none"; 
+        }
+      }
+
+      for (var i = 0; i < images.length; i++) {
+        if (index == i) {
+          images [i].style.display = "block"; 
+        } else {
+          images [i].style.display = "none";
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
